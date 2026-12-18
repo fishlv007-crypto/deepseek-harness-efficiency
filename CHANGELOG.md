@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Repositioned the README around the main promise: several-fold efficiency gains, faster delivery, quality not reduced.
+- Moved the two 3D demo cases lower as delivery examples rather than the headline feature.
+
 ## v0.2.1 — 2026-12-18
 
 First public release.

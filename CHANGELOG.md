@@ -4,7 +4,7 @@
 
 - Repositioned the README around the main promise: several-fold efficiency gains, faster delivery, quality not reduced.
 - Moved the two 3D demo cases lower as delivery examples rather than the headline feature.
-- Added a measured-results summary with transparent timing sources and a note on what the efficiency claim does and does not mean.
+- Added a measured-results section led by the 2D animation MV before/after case: 51 minutes for the first run, then 8m34s–9m43s for three comparable 1080p30 MVs (and 4m28s for a 15s short), with the waste removed and the quality gates kept intact.
 
 ## v0.2.1 — 2026-12-18
 

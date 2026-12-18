@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.3.0 — 2026-12-18
 
+- **Rename:** the skill id is now `deepseek-harness-efficiency` (was `gaoxiao`); the GitHub repository is now `fishlv007-crypto/deepseek-harness-efficiency` (old links redirect).
+- **New public name:** DeepSeek Harness 高效交付 Skill — “少一点雷霆大思考，多一点有效交付”。The old names "高效 Skill / 效率 Skill / gaoxiao" remain valid trigger aliases in natural language.
+- Added a non-official community disclaimer; this project is not affiliated with or endorsed by DeepSeek.
+- `install.ps1` now installs to `.dsh\skills\deepseek-harness-efficiency`, automatically moves a legacy `.dsh\skills\gaoxiao` install aside, and stores backups under `.dsh\skill-backups\` (outside the scanned skills root).
+- HTTP(S) links and shell paths in README/SKILL.md were updated to the new repository, skill id and install directory.
 - Repositioned the README around the main promise: several-fold efficiency gains, faster delivery, quality not reduced.
 - Moved the two 3D demo cases lower as delivery examples rather than the headline feature.
 - Added a measured-results section led by the 2D animation MV before/after case: 51 minutes for the first run, then 8m34s–9m43s for three comparable 1080p30 MVs (and 4m28s for a 15s short), with the waste removed and the quality gates kept intact.

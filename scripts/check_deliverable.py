@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""check_deliverable.py —— 通用交付物一次性轻量校验（高效 Skill / gaoxiao）。
+"""check_deliverable.py —— 通用交付物一次性轻量校验（DeepSeek Harness 高效交付 Skill）。
 
 用法：
   python check_deliverable.py <文件或目录> [更多文件...]

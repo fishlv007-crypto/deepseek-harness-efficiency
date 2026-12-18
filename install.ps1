@@ -5,19 +5,30 @@ param(
 
 $ErrorActionPreference = "Stop"
 $src = $PSScriptRoot
-$dst = Join-Path $SkillsRoot "gaoxiao"
+$skillName = "deepseek-harness-efficiency"
+$dst = Join-Path $SkillsRoot $skillName
 
 if (-not (Test-Path -LiteralPath (Join-Path $src "SKILL.md"))) {
   throw "SKILL.md was not found beside install.ps1. Run this script from the repository checkout."
 }
 
 New-Item -ItemType Directory -Force -Path $SkillsRoot | Out-Null
+$backupRoot = Join-Path (Split-Path -Parent $SkillsRoot) "skill-backups"
+$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 
 if (Test-Path -LiteralPath $dst) {
-  $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-  $backup = Join-Path $SkillsRoot ("gaoxiao-backup-" + $stamp)
+  New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+  $backup = Join-Path $backupRoot ("deepseek-harness-efficiency-backup-" + $stamp)
   Move-Item -LiteralPath $dst -Destination $backup
-  Write-Host "Backed up existing skill to: $backup"
+  Write-Host "Backed up existing version to: $backup"
+}
+
+$legacy = Join-Path $SkillsRoot "gaoxiao"
+if (Test-Path -LiteralPath $legacy) {
+  New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+  $legacyBackup = Join-Path $backupRoot ("gaoxiao-legacy-" + $stamp)
+  Move-Item -LiteralPath $legacy -Destination $legacyBackup
+  Write-Host "Moved legacy gaoxiao install to: $legacyBackup"
 }
 
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
@@ -29,5 +40,5 @@ foreach ($item in $items) {
   }
 }
 
-Write-Host "Installed the gaoxiao skill to: $dst"
-Write-Host "Open a new DSH session, then type /gaoxiao or say: use Gaoxiao Skill ..."
+Write-Host "Installed the DeepSeek Harness Efficiency Skill to: $dst"
+Write-Host "Open a new DSH session, then type /deepseek-harness-efficiency or say: use the Gaoxiao Skill ..."

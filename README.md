@@ -1,4 +1,9 @@
-# 高效 Skill（gaoxiao）
+# DeepSeek Harness 高效交付 Skill
+
+> **少一点雷霆大思考，多一点有效交付。**  
+> 少绕弯 · 少返工 · 质量不降
+
+**原名「高效 Skill / gaoxiao」** · 非官方社区项目，与 DeepSeek 官方无关。
 
 ## 效率提升数倍 · 交付更快 · 质量不降
 
@@ -34,8 +39,8 @@
 要求：DeepSeek Harness（DSH）+ Python 3.10+。展示图与评测视频工具还需要见下方“依赖”。
 
 ```powershell
-git clone https://github.com/fishlv007-crypto/gaoxiao-skill.git
-cd gaoxiao-skill
+git clone https://github.com/fishlv007-crypto/deepseek-harness-efficiency.git
+cd deepseek-harness-efficiency
 ```
 
 没有 Git 也可以在本仓库页面 **Code → Download ZIP** 下载后解压。不要直接运行压缩包里的脚本，先解压。
@@ -48,37 +53,38 @@ cd gaoxiao-skill
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-脚本会把技能安装到 `%USERPROFILE%\.dsh\skills\gaoxiao`；如果该目录已存在，会先自动改名备份为 `gaoxiao-backup-时间`，再安装新版。然后**新开一个 DSH 会话**（或重新加载技能）即可。
+脚本会把技能安装到 `%USERPROFILE%\.dsh\skills\deepseek-harness-efficiency`；如果该目录已存在，会先自动备份到 `%USERPROFILE%\.dsh\skill-backups\`。如果检测到旧版 `%USERPROFILE%\.dsh\skills\gaoxiao`，也会自动移入备份目录，避免新旧两个 Skill 同时被加载。然后**新开一个 DSH 会话**（或重新加载技能）即可。
 
 ### 手动安装 / macOS / Linux
 
-把以下项目复制到 `~/.dsh/skills/gaoxiao/`（Windows 为 `%USERPROFILE%\.dsh\skills\gaoxiao\`）：
+把以下项目复制到 `~/.dsh/skills/deepseek-harness-efficiency/`（Windows 为 `%USERPROFILE%\.dsh\skills\deepseek-harness-efficiency\`）：
 
 ```text
 SKILL.md   references/   scripts/   templates/
 ```
 
-复制整个仓库目录也可以（目标文件夹名必须是 `gaoxiao`）。不要只复制 README。
+复制整个仓库目录也可以（目标文件夹名必须是 `deepseek-harness-efficiency`）。不要只复制 README。
 
 ### 验证是否加载
 
-新会话里输入 `/gaoxiao`，或直接说：
+新会话里输入 `/deepseek-harness-efficiency`，或直接说：
 
-> 用高效 Skill 做……
+> 用 DeepSeek Harness 高效交付 Skill 做……
+> （旧口令「用高效 Skill 做……」也仍然能触发。）
 
 看到技能被加载即成功。也可以先手动确认脚本可运行：
 
 ```powershell
-python "$env:USERPROFILE\.dsh\skills\gaoxiao\scripts\check_deliverable.py" "$env:USERPROFILE\.dsh\skills\gaoxiao\SKILL.md"
+python "$env:USERPROFILE\.dsh\skills\deepseek-harness-efficiency\scripts\check_deliverable.py" "$env:USERPROFILE\.dsh\skills\deepseek-harness-efficiency\SKILL.md"
 ```
 
 ## 使用示例
 
-- “用高效 Skill 画一个 3D 蓝色卫生纸人骑自行车的网页动画。”
-- “用高效 Skill 做一个能离线玩的网页小游戏：接住下落的纸人，手机触屏也能玩；先给最小闭环，再补功能。”
-- “用高效 Skill 做一个微信小程序：番茄计时器。先给一个可运行的最小闭环，再补功能，并列出微信开发者工具里的验收步骤。”
+- “用 DeepSeek Harness 高效交付 Skill 画一个 3D 蓝色卫生纸人骑自行车的网页动画。”
+- “用 DeepSeek Harness 高效交付 Skill 做一个能离线玩的网页小游戏：接住下落的纸人，手机触屏也能玩；先给最小闭环，再补功能。”
+- “用 DeepSeek Harness 高效交付 Skill 做一个微信小程序：番茄计时器。先给一个可运行的最小闭环，再补功能，并列出微信开发者工具里的验收步骤。”
 - “高效地修一下这个项目：先复现报错，再做最小修改，最后跑测试。”
-- “用高效 Skill 设计一个模型评测工程，用三套固定题面横评两个新模型。”
+- “用 DeepSeek Harness 高效交付 Skill 设计一个模型评测工程，用三套固定题面横评两个新模型。”
 
 ## 实际交付样例
 
@@ -147,13 +153,13 @@ python "$env:USERPROFILE\.dsh\skills\gaoxiao\scripts\check_deliverable.py" "$env
 ### 脚本速查
 
 ```powershell
-$skill = "$env:USERPROFILE\.dsh\skills\gaoxiao"
+$skill = "$env:USERPROFILE\.dsh\skills\deepseek-harness-efficiency"
 
 # 交付物一次轻量校验
 python "$skill\scripts\check_deliverable.py" "成片.mp4" "报告.pdf" "src"
 
 # 生成模型评测工程（固定三题）
-$work = Join-Path $env:TEMP "gaoxiao-eval"
+$work = Join-Path $env:TEMP "dsh-efficiency-eval"
 python "$skill\scripts\new_eval_project.py" --project "$work\eval_<模型>_<日期>" --model "<模型名>" --tasks all --seeds 1
 
 # 拼版 + 技术体检
@@ -185,7 +191,7 @@ python -m pip install pillow numpy opencv-python imageio-ffmpeg
 ## 仓库结构
 
 ```text
-gaoxiao-skill/
+deepseek-harness-efficiency/
 ├─ SKILL.md
 ├─ references/
 ├─ scripts/
@@ -200,9 +206,10 @@ gaoxiao-skill/
 
 ## 版本与许可
 
-- 版本：**v0.2.1**（2026-12-18）
+- 版本：**v0.3.0**（2026-12-18）
 - 许可证：**MIT**，见 [LICENSE](LICENSE)。
 - 欢迎 Issue、PR 和真实使用反馈；由你实际使用的工具 / 模型完成生成部分，本 Skill 不绑定具体模型或平台。
 - 作者：[@fishlv007-crypto](https://github.com/fishlv007-crypto)
+- 非官方社区项目，与 DeepSeek 官方无关；DeepSeek、DeepSeek Harness 等名称为其各自权利人的商标。
 
-> English: Gaoxiao is a DeepSeek Harness skill for acceptance-first delivery: write a task brief, reuse first, build a minimal closed loop, verify once against hard gates, and archive lessons. It also includes a procedural-animation delivery mode and a model-evaluation toolkit. MIT licensed.
+> English: DeepSeek Harness Efficiency is an unofficial community skill for acceptance-first delivery: write a task brief, reuse first, build a minimal closed loop, verify once against hard gates, and archive lessons. It also includes a procedural-animation delivery mode and a model-evaluation toolkit. MIT licensed.

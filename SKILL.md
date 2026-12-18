@@ -1,13 +1,17 @@
 ---
-name: gaoxiao
-description: 高效 Skill（高效/效率 Skill = 通用高效交付 + 动画制作与模型评测）。只要用户请求里出现“高效”“效率”“用高效”“高效 Skill”“效率 Skill”或“高效地做/画/写/测试”，或说“快速做/提升效率/时间紧”，或要画动画（如鹈鹕骑自行车、3D 动画、大场景动画、故宫、火车站进站）或测试新模型/跑模型评测，都必须调用本 Skill。内置任务卡、硬质量门、复用优先、时间盒、一次校验，以及三套金标准测试题、评分表、评测工程生成、多视频对比拼版和视频技术体检脚本。
+name: deepseek-harness-efficiency
+description: DeepSeek Harness 高效交付 Skill（又名高效/效率 Skill、gaoxiao；非官方社区项目）：少一点雷霆大思考，多一点有效交付。只要用户请求里出现“高效”“效率”“用高效”“高效 Skill”“效率 Skill”“高效地做/画/写/测试”“少绕弯”“高效交付”，或说“快速做/提升效率/时间紧”，或要画动画（如鹈鹕骑自行车、3D 动画、大场景动画、故宫、火车站进站）或测试新模型/跑模型评测，都必须调用本 Skill。内置任务卡、硬质量门、复用优先、时间盒、一次验收，以及三套金标准测试题、评分表、评测工程生成、多视频对比拼版和视频技术体检脚本。
 ---
 
-# 高效 Skill（通用高效交付 + 动画制作与模型评测）
+# DeepSeek Harness 高效交付 Skill
+
+> 少一点雷霆大思考，多一点有效交付。  
+> 少绕弯 · 少返工 · 质量不降  
+> 非官方社区项目，与 DeepSeek 官方无关。原名「高效 Skill / gaoxiao」。
 
 ## 触发与定位
 
-- **只要用户请求里出现“高效”/“效率”**（如“用高效 Skill”“高效地画 3D 鹈鹕骑自行车”“高效做这个任务”）→ **必须调用本 Skill**，按本流程执行。
+- **只要用户请求里出现“高效”/“效率”/“少绕弯”/“高效交付”**（如“用高效 Skill”“用 DeepSeek Harness 高效交付 Skill”“高效地画 3D 鹈鹕骑自行车”“高效做这个任务”）→ **必须调用本 Skill**，按本流程执行。
 - 其他触发：任何有明确交付物的任务（文档/方案/代码/调研/数据/设计/视频）想提速；动画制作（含鹈鹕骑自行车、3D 动画、故宫、火车站进站、大场景多镜头）；新模型评测/对比/跑基准。
 - **跨 Skill 配合：** 歌词 MV → 同时加载 `mv-skill` 按它的 15 分钟流程，本 Skill 补通用提速与校验；本机 3D 导演工作台/Blender 实拍 → 同时加载 `theater3d-animation-director` 及所需的艺术/镜头/配音/验收子 Skill（本 Skill 管时间盒、复用、验收）。
 - **提速来自去掉无效步骤、复用资产、避免返工，不是少做验收。** 纯探索/纯讨论/高风险决策不硬套时间盒，只用任务卡、复用优先、一次校验。
@@ -40,7 +44,7 @@ description: 高效 Skill（高效/效率 Skill = 通用高效交付 + 动画制
 1. 用 `templates/task-brief.md` 写任务卡；按 `references/task-cards.md` 找对应任务类型的硬门。
 2. 复用搜索后，用 `templates/delivery-checklist.md` 列验收项。
 3. 做最小闭环并验收，再并行/批量生产；长任务设检查点。
-4. 一次验收：`python "$env:USERPROFILE\.dsh\skills\gaoxiao\scripts\check_deliverable.py" <文件...>`，按清单补人工硬门检查。
+4. 一次验收：`python "$env:USERPROFILE\.dsh\skills\deepseek-harness-efficiency\scripts\check_deliverable.py" <文件...>`，按清单补人工硬门检查。
 5. 只修阻断项 → 交付 → 归档到项目或 `references/lessons.md`。
 
 ## 动画制作模式（3D/2D/生成动画/大场景）
@@ -65,8 +69,8 @@ description: 高效 Skill（高效/效率 Skill = 通用高效交付 + 动画制
 ### 评测快速开始
 
 ```powershell
-$skill = "$env:USERPROFILE\.dsh\skills\gaoxiao"
-$work = Join-Path $env:TEMP "gaoxiao-eval"
+$skill = "$env:USERPROFILE\.dsh\skills\deepseek-harness-efficiency"
+$work = Join-Path $env:TEMP "dsh-efficiency-eval"
 python "$skill\scripts\new_eval_project.py" --project "$work\eval_<模型>_<日期>" --model "<模型名>" --tasks all --seeds 1
 # 按 tasks/<slug>/prompt.txt 生成到 outputs/seed_1.mp4 ...
 python "$skill\scripts\contact_sheet.py" --out "$work\review\compare.jpg" --title "模型对比" --frames 4 --labels "模型A|模型B" "a.mp4" "b.mp4"
@@ -78,7 +82,7 @@ python "$skill\scripts\video_audit.py" "a.mp4" "b.mp4" --json "$work\audit.json"
 ## 校验工具
 
 ```powershell
-python "$env:USERPROFILE\.dsh\skills\gaoxiao\scripts\check_deliverable.py" <文件...>
+python "$env:USERPROFILE\.dsh\skills\deepseek-harness-efficiency\scripts\check_deliverable.py" <文件...>
 ```
 
 - `check_deliverable.py`：存在/非空/占位符 + MP4 原子与解码 + WAV + 图片 + JSON/CSV + ZIP/Office + 代码语法；0=无硬错误，1=需修。
